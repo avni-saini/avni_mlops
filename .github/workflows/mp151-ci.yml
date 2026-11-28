@@ -1,0 +1,29 @@
+name: MP151 CI
+
+on:
+  push:
+    paths:
+      - 'Avni_Saini_S24CSEU1037/**'
+      - '.github/workflows/mp151-ci.yml'
+  pull_request:
+    paths:
+      - 'Avni_Saini_S24CSEU1037/**'
+      - '.github/workflows/mp151-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Avni_Saini_S24CSEU1037
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt pytest==9.2.0 httpx==0.29.0
+      - run: python -m pytest -q
+      - run: node --check frontend/dashboard.js
